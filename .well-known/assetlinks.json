@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ssdevs.faredrop",
+      "sha256_cert_fingerprints": [
+        "0F:81:C8:E8:17:D4:D4:5E:DC:44:22:C2:D9:71:75:CF:7E:C0:01:B9:09:0C:1E:02:B0:8F:45:24:D9:2B:2F:47",
+        "2D:D7:11:DD:7D:BE:C5:EC:0F:36:9E:D3:10:7A:3E:20:19:20:AB:6A:41:8A:E0:FD:02:31:84:94:41:7F:FD:C3"
+      ]
+    }
+  }
+]

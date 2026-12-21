@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Back to FareDrop</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .return-btn { display: inline-block; margin: 8px 0 16px; padding: 14px 22px; border-radius: 10px;
+    background: var(--charcoal); color: var(--amber); font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+  .return-btn:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span>SS Devs</a>
+  </div>
+</header>
+<main>
+
+<div class="doc-bar fd-bar"></div>
+<div class="wrap fd-doc">
+  <article class="doc">
+    <h1 id="title">Back to FareDrop</h1>
+
+    <div id="ok">
+      <p class="summary">You've signed in with HMRC. Tap the button to finish in FareDrop.</p>
+      <p><a class="return-btn" id="go" href="#">Return to FareDrop</a></p>
+    </div>
+
+    <div id="refused" hidden>
+      <p class="summary">FareDrop wasn't given permission, so nothing was sent to HMRC. Tap the button to go back to FareDrop.</p>
+      <p><a class="return-btn" id="go2" href="#">Return to FareDrop</a></p>
+    </div>
+
+    <div id="desktop" hidden>
+      <p class="summary">This page finishes signing in with HMRC on the phone where FareDrop is installed. Open FareDrop on your phone and start again from there.</p>
+    </div>
+
+    <p>This page only passes HMRC's answer back to the FareDrop app on your phone. SS Devs doesn't receive or keep it.</p>
+  </article>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; 2026 SS Devs, United Kingdom</span>
+    <nav aria-label="Policies">
+      <a href="/faredrop/privacy/">FareDrop privacy policy</a>
+      <a href="mailto:ssdevs.support@gmail.com">ssdevs.support@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  // HMRC sends the driver here after sign-in, with ?code=...&state=... (or ?error=...).
+  // On an Android phone, hand that straight to FareDrop. Nothing is stored or sent anywhere else.
+  var query = window.location.search || "";
+  var params = new URLSearchParams(query);
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var refused = params.has("error");
+
+  if (!isAndroid) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("desktop").hidden = false;
+    return;
+  }
+  if (refused) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("refused").hidden = false;
+  }
+
+  var intentUrl = "intent://ssdevs-apps.github.io/faredrop/hmrc-return/" + query +
+    "#Intent;scheme=https;package=com.ssdevs.faredrop;end";
+  document.getElementById("go").href = intentUrl;
+  document.getElementById("go2").href = intentUrl;
+
+  // Remove the one-time code from the address bar and history; the buttons still carry it.
+  try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+
+  // Try to open FareDrop straight away; if the browser blocks it, the button does the same.
+  try { window.location.replace(intentUrl); } catch (e) {}
+})();
+</script>
+</body>
+</html>
