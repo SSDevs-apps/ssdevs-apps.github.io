@@ -96,6 +96,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 .shots { display: flex; gap: 1rem; overflow-x: auto; padding: 1.75rem 1.25rem 1.25rem; scroll-snap-type: x mandatory; max-width: var(--wide); margin: 0 auto; }
 .shots img { width: 13.5rem; flex: none; border-radius: 1rem; scroll-snap-align: start; border: 1px solid var(--rule); }
+.promo { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 1.5rem; }
+.promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 1rem; border: 1px solid var(--rule); background: #0c1015; }
 
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 3rem; padding: 1.5rem 0 1rem; }
 .features section h2 { font-size: 1.25rem; margin: 1.25rem 0 0.4rem; letter-spacing: -0.01em; }
